@@ -137,3 +137,21 @@ print("Обрані товари:")
 for i, val in enumerate(best_result["solution"]):
     if val == 1:
         print(f"- {products_list[i].name} (Об'єм: {products_list[i].space}, Цінність: {products_list[i].price})")
+
+ga_instance = pygad.GA(
+    num_generations=num_generations,
+    num_parents_mating=num_parents_mating,
+    fitness_func=fitness_func,
+    sol_per_pop=sol_per_pop,
+    num_genes=num_genes,
+    initial_population=initial_population,
+    gene_type=int,
+    parent_selection_type=parent_selection_type,
+    keep_parents=keep_parents,
+    crossover_type="single_point",
+    mutation_type="inversion",
+    mutation_probability=mutation_probability
+)
+ga_instance.run()
+ga_instance.plot_fitness()
+
